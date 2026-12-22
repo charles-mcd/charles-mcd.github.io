@@ -1,6 +1,6 @@
 ---
-title: "An ED triage risk prediction model, tested over time and across groups"
-subtitle: "MIMIC-IV-ED emergency department dataset"
+title: "An ED triage risk prediction model"
+subtitle: "Build with the MIMIC-IV-ED dataset, tested over time and across groups"
 description: "A transparent triage risk prediction model built on de-identified emergency department visits, run unchanged on later years and checked for each patient group. Open pipeline, reported to TRIPOD+AI."
 date: 2026-11-25
 categories: [in progress, clinical prediction, fairness, TRIPOD+AI, SQL, python]
