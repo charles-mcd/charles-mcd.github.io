@@ -6,10 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-09-15">
-<meta name="description" content="Prediction modelling on de-identified ICU records, pipeline built to NHS RAP standards and reported to TRIPOD+AI.">
+<meta name="dcterms.date" content="2026-11-25">
+<meta name="description" content="A transparent triage risk prediction model built on de-identified emergency department visits, run unchanged on later years and checked for each patient group. Open pipeline, reported to TRIPOD+AI.">
 
-<title>Clinical prediction in intensive care – Charlie McDermott</title>
+<title>An ED triage risk prediction model, tested over time and across groups – Charlie McDermott</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -138,19 +138,21 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Clinical prediction in intensive care</h1>
-<p class="subtitle lead">MIMIC-IV critical care database</p>
+<h1 class="title">An ED triage risk prediction model, tested over time and across groups</h1>
+<p class="subtitle lead">MIMIC-IV-ED emergency department dataset</p>
   <div class="quarto-categories">
     <div class="quarto-category">in progress</div>
     <div class="quarto-category">clinical prediction</div>
+    <div class="quarto-category">fairness</div>
     <div class="quarto-category">TRIPOD+AI</div>
+    <div class="quarto-category">SQL</div>
     <div class="quarto-category">python</div>
   </div>
   </div>
 
 <div>
   <div class="description">
-    Prediction modelling on de-identified ICU records, pipeline built to NHS RAP standards and reported to TRIPOD+AI.
+    A transparent triage risk prediction model built on de-identified emergency department visits, run unchanged on later years and checked for each patient group. Open pipeline, reported to TRIPOD+AI.
   </div>
 </div>
 
@@ -161,7 +163,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">September 15, 2026</p>
+      <p class="date">November 25, 2026</p>
     </div>
   </div>
   
@@ -173,28 +175,38 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<!-- TODO: working title agreed separately - drop it into title/subtitle above. -->
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>In progress. Credentialed access obtained; study design under way.</p>
+<p>In progress. Credentialled access obtained and design planned. The protocol and analysis plan will be published here before any outcome is modelled.</p>
 </div>
 </div>
 </div>
-<p>A clinical prediction study using MIMIC-IV, a de-identified critical care database of intensive care admissions from a US teaching hospital.</p>
-<p>What the project will involve:</p>
+<p>Emergency departments are under heavy pressure, and risk tools are being offered to help. Many such tools fail once in use, because they were not tested against current practice, on later data, or for every group of patients. This project does that testing on a deliberately simple prediction model.</p>
+<p>The question:</p>
+<p>Would a simple prediction model, using only what is known at triage, stay accurate and fair as patients and practice change? And would it flag the patients that triage under-prioritises?</p>
+<p>The data:</p>
+<p>About 425,000 de-identified emergency department visits at a US teaching hospital, 2011–2019 (MIMIC-IV-ED, linked to MIMIC-IV hospital records), extracted with SQL on Google BigQuery.</p>
+<p>What the project will do:</p>
 <ul>
-<li>cohort definition and feature engineering from routinely collected ICU data</li>
-<li>interpretable models evaluated on discrimination, calibration and subgroup performance</li>
-<li>reporting to TRIPOD+AI and held up to NHS RAP framework</li>
-<li>a repository that runs end to end on the open MIMIC-IV demo subset, so the pipeline can be executed without credentialed access</li>
+<li>describe how patients, triage, record completeness and outcomes changed over the nine years, by ethnic group, sex and age</li>
+<li>build a logistic regression model on 2011–2013 visits, predicting intensive care admission within 12 hours or death in hospital</li>
+<li>run the trained model unchanged on 2014–2016 and 2017–2019</li>
+<li>compare it with nurse triage and a NEWS2-style score that flag the same number of patients</li>
+<li>check accuracy, calibration and alert rates for each patient group</li>
+</ul>
+<p>Planned outputs:</p>
+<ul>
+<li>a published protocol and analysis plan</li>
+<li>an open repository that runs end to end on the open MIMIC-IV and MIMIC-IV-ED demo data, so the pipeline can be executed without credentialed access</li>
+<li>a preprint reported to TRIPOD+AI</li>
+<li>an interactive dashboard built only from aggregate results that pass small-number checks</li>
+<li>a safe-use pack: intended use, hazard log, algorithmic transparency record, and a mapping of each input to the NHS Emergency Care Data Set</li>
 </ul>
 <p>Thumbnail on project page reproduced with <a href="https://doi.org/10.1038/s41597-022-01899-x">authors’</a> permission under <a href="http://creativecommons.org/licenses/by/4.0/">CC</a></p>
-<!-- TODO: once the design is settled, replace the bullets with the research
-     question and the planned outcome. -->
 
 
 
