@@ -1,29 +1,40 @@
 ---
-title: "Clinical prediction in intensive care"
-subtitle: "MIMIC-IV critical care database"
-description: "Prediction modelling on de-identified ICU records, pipeline built to NHS RAP standards and reported to TRIPOD+AI."
-date: 2026-09-15
-categories: [in progress, clinical prediction, TRIPOD+AI, python]
+title: "An ED triage risk prediction model, tested over time and across groups"
+subtitle: "MIMIC-IV-ED emergency department dataset"
+description: "A transparent triage risk prediction model built on de-identified emergency department visits, run unchanged on later years and checked for each patient group. Open pipeline, reported to TRIPOD+AI."
+date: 2026-11-25
+categories: [in progress, clinical prediction, fairness, TRIPOD+AI, SQL, python]
 image: flow.jpg
 ---
 
-<!-- TODO: working title agreed separately - drop it into title/subtitle above. -->
-
 ::: {.callout-note appearance="simple"}
-In progress. Credentialed access obtained; study design under way.
+In progress. Credentialled access obtained and design planned. The protocol and analysis plan will be published here before any outcome is modelled.
 :::
 
-A clinical prediction study using MIMIC-IV, a de-identified critical care
-database of intensive care admissions from a US teaching hospital.
+Emergency departments are under heavy pressure, and risk tools are being offered to help. Many such tools fail once in use, because they were not tested against current practice, on later data, or for every group of patients. This project does that testing on a deliberately simple prediction model.
 
-What the project will involve:
+The question:
 
-- cohort definition and feature engineering from routinely collected ICU data
-- interpretable models evaluated on discrimination, calibration and subgroup performance
-- reporting to TRIPOD+AI and held up to NHS RAP framework
-- a repository that runs end to end on the open MIMIC-IV demo subset, so the pipeline can be executed without credentialed access
+Would a simple prediction model, using only what is known at triage, stay accurate and fair as patients and practice change? And would it flag the patients that triage under-prioritises?
+
+The data:
+
+About 425,000 de-identified emergency department visits at a US teaching hospital, 2011–2019 (MIMIC-IV-ED, linked to MIMIC-IV hospital records), extracted with SQL on Google BigQuery.
+
+What the project will do:
+
+- describe how patients, triage, record completeness and outcomes changed over the nine years, by ethnic group, sex and age
+- build a logistic regression model on 2011–2013 visits, predicting intensive care admission within 12 hours or death in hospital
+- run the trained model unchanged on 2014–2016 and 2017–2019
+- compare it with nurse triage and a NEWS2-style score that flag the same number of patients
+- check accuracy, calibration and alert rates for each patient group
+
+Planned outputs:
+
+- a published protocol and analysis plan
+- an open repository that runs end to end on the open MIMIC-IV and MIMIC-IV-ED demo data, so the pipeline can be executed without credentialed access
+- a preprint reported to TRIPOD+AI
+- an interactive dashboard built only from aggregate results that pass small-number checks
+- a safe-use pack: intended use, hazard log, algorithmic transparency record, and a mapping of each input to the NHS Emergency Care Data Set
 
 Thumbnail on project page reproduced with [authors'](https://doi.org/10.1038/s41597-022-01899-x) permission under [CC](http://creativecommons.org/licenses/by/4.0/)
-
-<!-- TODO: once the design is settled, replace the bullets with the research
-     question and the planned outcome. -->
